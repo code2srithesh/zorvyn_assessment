@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: zorvyn_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: zorvyn_ledger
+      POSTGRES_USER: zorvyn_user
+      POSTGRES_PASSWORD: zorvyn_admin_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U zorvyn_user -d zorvyn_ledger" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: zorvyn_backend
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=zorvyn_ledger
+      - DB_USER=zorvyn_user
+      - DB_PASSWORD=zorvyn_admin_pass
+      # Using a hardcoded secret for demo only
+      - JWT_SECRET=8f2a5b8e9c4c7d0f1a3b5c7e9f1a3b5c7e9f1a3b5c7e9f1a3b5c7e9f1a3b5c7e
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

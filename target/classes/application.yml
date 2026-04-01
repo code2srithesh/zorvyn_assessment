@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: Zorvyn Ledger Core
+  datasource:
+    url: jdbc:h2:mem:zorvyn_ledger
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+    open-in-view: false
+
+jwt:
+  secret: ${JWT_SECRET:8f2a5b8e9c4c7d0f1a3b5c7e9f1a3b5c7e9f1a3b5c7e9f1a3b5c7e9f1a3b5c7e}
+  expiration: 86400000 # 1 day in milliseconds
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    enabled: true
+  swagger-ui-path: /swagger-ui/index.html
+
+server:
+  port: 8081
+  error:
+    include-message: always
+    include-binding-errors: always
